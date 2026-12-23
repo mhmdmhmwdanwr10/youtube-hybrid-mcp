@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-hybrid-mcp"
+version = "0.6.0"
+description = "Security-hardened, multi-user Hybrid YouTube MCP Server (Data API v3 + Analytics API v2 + 0-Quota Transcripts + FFmpeg + YouTube Studio Browser Skills)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    {name = "youtube-hybrid-mcp contributors"}
+]
+keywords = ["mcp", "youtube", "model-context-protocol", "youtube-studio", "seo", "analytics", "plugins", "langchain", "crewai", "cursor"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp>=2.0.0",
+    "pydantic>=2.7.0",
+    "google-api-python-client>=2.120.0",
+    "google-auth-oauthlib>=1.2.0",
+    "google-auth-httplib2>=0.2.0",
+    "youtube-transcript-api>=0.6.2",
+    "yt-dlp>=2024.8.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+media = [
+    "static-ffmpeg>=3.0",
+    "faster-whisper>=1.0.0",
+]
+browser = [
+    "playwright>=1.49.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/mhmdmhmwdanwr10/youtube-hybrid-mcp"
+Repository = "https://github.com/mhmdmhmwdanwr10/youtube-hybrid-mcp"
+Issues = "https://github.com/mhmdmhmwdanwr10/youtube-hybrid-mcp/issues"
+Changelog = "https://github.com/mhmdmhmwdanwr10/youtube-hybrid-mcp/blob/main/CHANGELOG.md"
+
+[project.scripts]
+yt-mcp = "yt_mcp.cli.main:main"
+yt-mcp-server = "yt_mcp.server.app:run_stdio"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+yt_mcp = ["skills/*", "skills/*/*", "skills/*/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["src/yt_mcp/skills"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "RUF"]
+ignore = ["E501"]

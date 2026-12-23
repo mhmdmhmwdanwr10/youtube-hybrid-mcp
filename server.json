@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mhmdmhmwdanwr10/youtube-hybrid-mcp",
+  "title": "YouTube Hybrid MCP",
+  "description": "Security-hardened hybrid YouTube MCP server combining Data API v3, Analytics API v2, 0-quota transcripts, FFmpeg prep, rollback snapshots, and YouTube Studio browser skills.",
+  "version": "0.6.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "youtube-hybrid-mcp",
+      "version": "0.6.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "YOUTUBE_MCP_HOME",
+          "description": "Directory for isolated channel profiles, token.json files, and SQLite quota/cache state.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "YOUTUBE_MCP_ALLOWED_MEDIA_DIR",
+          "description": "Optional directory jail restricting media/thumbnail/caption file reads and writes.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

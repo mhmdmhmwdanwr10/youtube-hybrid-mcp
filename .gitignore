@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Secrets, Credentials & User State (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+client_secret*.json
+*client_secret*.json
+token*.json
+token*.pickle
+*.pickle
+*.pem
+*.key
+.youtube-mcp/
+profiles/
+*.sqlite
+*.sqlite3
+*.db
+
+# Media / Temporary Artifacts
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.mp3
+*.wav
+*.srt
+*.vtt
+*.jpg
+*.jpeg
+*.png
+!docs/**/*.png

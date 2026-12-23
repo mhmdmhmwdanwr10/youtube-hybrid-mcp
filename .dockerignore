@@ -1,0 +1,21 @@
+# Exclude local dev/test state from Docker build context
+.git/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.youtube-mcp/
+profiles/
+*.sqlite*
+*.db
+client_secret*.json
+token*.json
+*.pickle

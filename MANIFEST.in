@@ -1,0 +1,5 @@
+include LICENSE
+include CHANGELOG.md
+include README.md
+include pyproject.toml
+recursive-include src/yt_mcp/skills *
